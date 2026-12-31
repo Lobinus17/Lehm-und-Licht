@@ -90,7 +90,6 @@ def denkmal():
 D={}
 for e in(1,2,3,4):
     for v in range(5):
-        if f'{e}{v}' in('44','11','23','42','32'):continue  # passt nicht mehr in sechs Bögen
         D[f'gar{e}{v}_0']=(1,45,globals()[f'g{e}{v}'],())
 D['turm_0']=(2,125,turm,());D['denkmal_0']=(2,85,denkmal,())
 lib.mats=models4.neu
