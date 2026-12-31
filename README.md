@@ -20,6 +20,8 @@ Wird das Spiel auf einem älteren iPad beendet oder ruckelt, hilft Menü, „Gra
 |---|---|
 | `index.html`, `spiel.js` | Oberfläche, Darstellung (WebGL 2), Eingabe |
 | `logik.js` | Spielregeln, Kartenerzeugung, Speichern und Laden |
+| `auftrag.js` | Aufträge, Geschichten und Ansehen |
+| `klang.js` | Musik und Geräusche |
 | `bilder.js`, `bild/`, `tex/` | gerenderte Gebäude, Figuren und Bodentexturen |
 | `app.js`, `sw.js`, `manifest.webmanifest`, `symbol/` | Web-App: Offline-Speicher, Updates, Symbol |
 | `werkstatt/` | Quellen: Blender-Skripte und das Bauskript der Web-App |
