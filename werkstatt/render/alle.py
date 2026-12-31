@@ -3,6 +3,15 @@ import real,lib,sys,time,traceback,os,math
 from lib import R
 import schneelib
 M=real.MOD;J={}
+import models13 as M13
+def _da():
+    if 'l_rot' not in lib.MATS:M13.stoffe()
+def _auto(x,y,mt,q=0):
+    _da();a=len(lib.bpy.context.scene.collection.objects);M13.pkw({'red':'l_blau','white':'l_silber'}[mt],0)
+    lib.bpy.context.view_layer.update()
+    for o in lib.bpy.context.scene.collection.objects[a:]:o.matrix_world=lib.Matrix.Translation((x+.31,-(y+.135),.012))@o.matrix_world
+def _mensch(ph,top,hose,*a,arm='geh',sitz=False,**k):_da();M13.mensch(ph,dict(ober={'blue':'k_weiss','red':'k_braun'}.get(top,'k_leinen'),bein='k_dbraun',bart='r_braun'),arm=arm,sitz=sitz)
+M['models9'].auto=_auto;M['models12'].mensch=_mensch
 for n,(sz,H,f,a,k) in M['models'].NAMES.items():J[n]=('models',sz,H,f,a,-k['rot']*math.pi/4 if 'rot' in k else None,70,n[:2] if n[0]=='s' and not sz else n)
 for n,(sz,H,f,a) in M['models2'].LISTE.items():J[n]=('models2',sz,H,f,a,None,70+(sz>4)*70,n)
 for n,(f,k) in M['models3'].D.items():J[n]=('models3',1,48,f,(k,),None,70,n)
