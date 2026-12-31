@@ -40,7 +40,7 @@ tempel:{name:'Tempel',cat:'stadt',n:3,e:1,k:{ziegel:20,stein:20,gold:150},j:4,u:
 biblio:{name:'Bibliothek',cat:'stadt',n:2,e:1,k:{ziegel:20,holz:20,gold:150},j:4,u:8,sci:9,tech:'schrift',d:'+9 Wissen je Minute.'},
 kontor:{name:'Handelskontor',cat:'stadt',n:2,e:1,k:{holz:30,ziegel:10,gold:120},j:4,u:5,tech:'handel',d:'Öffnet den Handel: Waren kaufen und verkaufen.'},
 schule:{name:'Schule',cat:'stadt',n:2,e:2,k:{ziegel:30,holz:20,gold:375},j:6,u:12,r:10,sci:8,tech:'schule',d:'Bildung im Umkreis und +8 Wissen je Minute.'},
-wache:{name:'Wachturm',cat:'stadt',n:1,e:2,k:{stein:20,ziegel:10,gold:180},j:3,u:5,r:13,tech:'wache',d:'Verhindert Brände in großem Umkreis.'},
+wache:{name:'Wachturm',cat:'stadt',cat2:'militaer',n:1,e:2,k:{stein:20,ziegel:10,gold:180},j:3,u:5,r:13,tech:'wache',d:'Verhindert Brände in großem Umkreis.'},
 dom:{name:'Kathedrale',cat:'stadt',n:4,e:2,k:{stein:120,ziegel:100,werkzeug:20,gold:3000},j:12,u:20,sci:15,glaube:8,max:1,tech:'gotik',d:'Wunder: +15 % Steuern in der ganzen Stadt +15 Wissen und +8 Glaube je Minute.'},
 hospital:{name:'Krankenhaus',cat:'stadt',n:3,e:3,k:{ziegel:50,stahl:10,gold:1200},j:14,u:24,r:13,tech:'medizin',d:'Medizin für alle im Umkreis.'},
 uni:{name:'Universität',cat:'stadt',n:3,e:4,k:{ziegel:80,stahl:30,gold:3000},j:18,u:34,sci:70,watt:8,tech:'uni',d:'+70 Wissen je Minute. Braucht Strom.'},

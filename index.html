@@ -92,6 +92,8 @@ button:disabled{opacity:.5;cursor:default}.pri{background:var(--tq);color:#0d3a3
 @media(min-width:760px){:root{--rt:10px;--ub:env(safe-area-inset-bottom);--ul:env(safe-area-inset-left);--ur:env(safe-area-inset-right)}#dock{bottom:calc(10px + var(--ub));left:calc(10px + var(--ul))}#mini{bottom:calc(10px + var(--ub));right:calc(10px + var(--ur))}#tools,#tools.x{bottom:calc(170px + var(--ub));right:calc(10px + var(--ur))}#info{bottom:calc(200px + var(--ub));left:calc(10px + var(--ul))}#hint{bottom:calc(200px + var(--ub))}#toasts{top:calc(118px + env(safe-area-inset-top))}}
 /* iPad hochkant: Karte und Werkzeuge über der Bauleiste */
 @media(min-width:760px) and (max-width:1000px){#mini{width:240px;height:120px;bottom:calc(196px + var(--ub))}#dock{max-width:calc(100vw - 20px);right:10px}#tools,#tools.x{width:240px;bottom:calc(326px + var(--ub));grid-template-columns:repeat(4,1fr)}}
+/* Pfeile an der Bauleiste */
+#bau{position:relative;min-width:0}.pf{position:absolute;right:0;bottom:0;width:46px;height:calc(100% - 46px);padding:0;font-size:34px;line-height:1;border-radius:0 0 11px 0;background:linear-gradient(90deg,transparent,rgba(43,18,13,.95) 45%)}#pfL{right:auto;left:0;border-radius:0 0 0 11px;background:linear-gradient(270deg,transparent,rgba(43,18,13,.95) 45%)}.pf.hide{display:none}
 /* Staat und Einheiten */
 .wirk{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:6px}.wirk span{font-size:13.5px;font-weight:700;border-radius:5px;padding:1px 7px;background:rgba(70,211,192,.2);color:#8df0e2}.wirk .no{background:rgba(226,85,61,.26);color:#ffb7a6}.techs .done .wirk span{background:rgba(13,58,54,.16);color:#0d3a36}.techs .done .wirk .no{background:rgba(140,30,10,.2);color:#7a1b08}
 .staatl button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.satz{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:640px;margin:8px 0 16px}.satz button{padding:6px 4px;background:var(--deep);line-height:1.2}.satz button small{display:block;font-size:13px;color:var(--dim)}.satz .on{background:var(--tq);color:#0d3a36}.satz .on small{color:#0d3a36}
@@ -110,7 +112,7 @@ button:disabled{opacity:.5;cursor:default}.pri{background:var(--tq);color:#0d3a3
 </style>
 <section id="info" class="hide"></section>
 <div id="hint" class="hide"><span id="hintT"></span><button id="ok" class="pri hide">Bauen</button><button id="stop" class="stop">Fertig</button></div>
-<nav id="dock"><div id="bau"><div id="tabs"></div><div id="cards"></div></div><canvas id="mini" aria-label="Übersichtskarte, klicken springt dorthin"></canvas></nav>
+<nav id="dock"><div id="bau"><div id="tabs"></div><div id="cards"></div><button id="pfL" class="pf hide" aria-label="Weiter links">‹</button><button id="pfR" class="pf hide" aria-label="Weiter rechts">›</button></div><canvas id="mini" aria-label="Übersichtskarte, klicken springt dorthin"></canvas></nav>
 <style>
 #modal{position:fixed;inset:0;z-index:8;background:rgba(40,12,6,.6);display:grid;place-items:center;padding:12px}
 #box{background:var(--clay);border:3px solid var(--deep);border-radius:16px;width:min(1000px,100%);max-height:100%;overflow:auto;padding:18px;position:relative}
