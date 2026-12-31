@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Lehm und Licht</title>
+<meta name="description" content="Aufbauspiel: Führe deine Inselstadt von der Steinzeit bis zur Moderne.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="schrift/schrift.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="symbol/192.png"><link rel="apple-touch-icon" href="symbol/180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Lehm und Licht">
+<meta name="theme-color" content="#174c5a">
+<style>
+:root{--clay:#6b2a1c;--deep:#4a1b13;--edge:#8f4029;--ink:#fff1de;--dim:#ecc7a8;--tq:#46d3c0;--bad:#ffb39a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none;-webkit-touch-callout:none}
+body{margin:0;overflow:hidden;background:#2e8794;color:var(--ink);color-scheme:dark;font:500 16px/1.35 "Alegreya Sans",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+button{font:inherit;color:inherit;background:var(--edge);border:0;border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{filter:brightness(1.12)}button:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}.pri{background:var(--tq);color:#0d3a36;font-weight:800}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#map{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#ov{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#top{position:fixed;top:0;left:0;right:0;background:rgba(107,42,28,.985);border-bottom:3px solid rgba(74,27,19,.985);z-index:3}
+#bar{display:flex;gap:6px;padding:6px 8px;align-items:stretch}
+#bar>*{flex:0 1 auto;min-height:44px;background:var(--deep);border-radius:8px;padding:3px 12px;text-align:left;line-height:1.15;position:relative;overflow:hidden}
+#bar small{display:block;font-size:13px;color:var(--dim);white-space:nowrap}#bar b{font-size:17px;font-weight:800;white-space:nowrap}
+#bar button{flex:1 1 110px;max-width:230px}#bar button i{position:absolute;left:0;bottom:0;height:4px;background:var(--tq)}#bar .go{background:var(--tq);color:#0d3a36}#bar .go small{color:#0d3a36}#menu{flex:0 0 46px!important;margin-left:auto;padding:0!important;text-align:center!important}
+#goods{display:flex;gap:4px;overflow-x:auto;padding:0 8px 6px;scrollbar-width:none}
+#goods button{flex:none;display:flex;align-items:center;gap:4px;background:none;padding:0 7px 0 2px;min-height:34px;font-weight:700}#goods button.low{color:var(--bad)}#goods button.full{color:var(--tq)}
+.gi{width:24px;height:24px;flex:none}
+#goal{position:fixed;left:10px;top:108px;z-index:2;max-width:min(300px,62vw);background:rgba(74,27,19,.92);border-radius:10px;padding:8px 12px;font-size:15px}
+#goal b{display:block;color:var(--tq);font-size:13px}
+#toasts{position:fixed;left:50%;top:112px;transform:translateX(-50%);z-index:6;display:grid;gap:6px;width:min(420px,92vw);pointer-events:none}
+#toasts div{background:var(--ink);color:#3a150e;border-radius:10px;padding:9px 14px;font-weight:700;animation:in .25s}#toasts .bad,#toasts .fire{background:#c93a22;color:#fff}#toasts .goal,#toasts .tech{background:var(--tq);color:#0d3a36}
+@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+</style>
+<canvas id="map" tabindex="0" aria-label="Spielkarte. Ziehen verschiebt, Rad zoomt."></canvas><canvas id="ov" aria-hidden="true"></canvas>
+<header id="top"><div id="bar">
+<div><small>Gold</small><b id="gold">0</b></div><div><small>Volk</small><b id="pop">0</b></div>
+<button id="bTech"><small>Forschung</small><b id="tech">Feuer</b><i id="techp"></i></button>
+<button id="bEra"><small>Epoche</small><b id="era">Steinzeit</b><i id="erap"></i></button>
+<button id="bWet"><small>Jahreszeit</small><b id="wet">Frühling</b></button>
+<button id="menu" aria-label="Menü"><svg width="22" height="18" viewBox="0 0 22 18"><path d="M1 2h20M1 9h20M1 16h20" stroke="currentColor" stroke-width="3"/></svg></button>
+</div><div id="goods"></div><div id="goal"></div></header>
+<div id="toasts" role="status"></div>
+<style>
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:3;background:rgba(107,42,28,.985);border-top:3px solid rgba(74,27,19,.985)}
+#dock{display:flex}#bau{flex:1;display:flex;flex-direction:column}#cards{flex:1}#mini{flex:none;width:368px;height:184px;margin:6px 8px;border-radius:8px;border:2px solid var(--deep);cursor:pointer;touch-action:none}@media(max-width:759px),(max-height:520px){#mini{display:none}}
+#tabs{display:flex;gap:4px;padding:6px 8px 0;overflow-x:auto;scrollbar-width:none}#tabs button{flex:none;background:none;color:var(--dim);border-radius:8px 8px 0 0;font-weight:700;padding:4px 12px}#tabs button.on{background:var(--deep);color:var(--ink)}
+#cards{display:flex;gap:6px;overflow-x:auto;background:rgba(74,27,19,.985);padding:8px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+.card{flex:none;width:116px;height:128px;padding:4px 6px 6px;color:#33150d;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;line-height:1.05;border:3px solid transparent}
+.card{background:#a9b57c}.card.on{background:#d6dba9}.card canvas{width:104px;height:66px;margin-top:auto}.card b{font-size:14px;font-weight:800;text-align:center}.card.on{border-color:var(--tq);}
+.cost{display:flex;flex-wrap:wrap;justify-content:center;gap:0 5px;font-size:13px;font-weight:700}.cost span{display:inline-flex;align-items:center;gap:1px}.cost .gi{width:15px;height:15px}.cost .no{color:#b3200c}
+#tools{position:fixed;right:10px;z-index:3;display:grid;gap:6px;bottom:210px}#tools button{background:var(--clay);border:2px solid var(--deep);width:52px;height:48px;padding:0;font-weight:800;font-size:15px}#tools button.on{background:var(--tq);color:#0d3a36}
+#info{position:fixed;left:10px;bottom:205px;z-index:4;width:min(330px,calc(100vw - 84px));background:var(--clay);border:3px solid var(--deep);border-radius:12px;padding:12px 14px;max-height:46vh;overflow:auto}
+#info h3{font-size:22px;padding-right:44px}#info p{margin:6px 0}#info .x{position:absolute;right:4px;top:4px;background:none;font-size:22px;padding:0 14px}
+.need{display:flex;align-items:center;gap:6px;padding:2px 0}.need em{margin-left:auto;text-align:right;white-space:nowrap;font-style:normal;font-weight:800;color:var(--tq)}.need.no em{color:var(--bad)}
+#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:208px;z-index:4;background:var(--ink);color:#3a150e;border-radius:10px;padding:6px 6px 6px 14px;display:flex;gap:8px;align-items:center;font-weight:700;width:max-content;max-width:calc(100vw - 90px)}#hint button{color:#0d3a36;flex:none}#hint .stop{background:#e6b99b;color:#3a150e}
+@media(max-width:640px){#bar{gap:4px;padding:5px}#bar>*{padding:3px 8px}#bar b{font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis}.card{width:102px;height:114px}.card canvas{width:92px;height:56px}.xt{display:none}#goal{top:104px;font-size:14px}#tools,#info,#hint{bottom:196px}#hint{left:8px;transform:none;max-width:calc(100vw - 78px);font-size:15px;line-height:1.15}#hint button{padding:6px 10px}}
+@media(max-height:760px){#tools{grid-template-columns:1fr 1fr}}
+@media(max-height:520px){.card{height:78px;width:96px}.card canvas{height:32px}#tools{grid-template-columns:1fr 1fr;bottom:146px}#info,#hint{bottom:146px;max-height:44vh}#goal{max-width:40vw}}
+</style>
+<div id="tools">
+<button id="tSpeed" aria-label="Geschwindigkeit">1×</button><button id="tRaze" aria-label="Abreißen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 20 14 10M10 5l9 9 2-3-8-8z"/></svg></button><button id="tUndo" aria-label="Letzten Bau zurücknehmen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 4 4 9l5 5M4 9h10a5 5 0 0 1 0 10H9"/></svg></button><button id="tRel" aria-label="Religion"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/></svg></button><button id="tMap" aria-label="Seekarte"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M3 15h18l-3 6H6zM11 3v11H4q5-4 7-11zM13 5v9h6q-3-5-6-9z"/></svg></button><button id="tTag"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2a10 10 0 1 0 8 15A9 9 0 0 1 14 2z"/></svg></button><button id="tFull" aria-label="Vollbild"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="tHome" aria-label="Zum Zentrum"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 12 12 4l9 8M6 10v10h12V10"/></svg></button></div>
+<style>
+@media(min-width:760px){
+:root{--pan:rgba(43,18,13,.93);--rand:rgba(226,178,128,.34)}
+#top{background:none;border:0;padding:10px;display:grid;justify-items:start;gap:8px;pointer-events:none}#top>*{pointer-events:auto}
+#bar{width:100%;padding:0;pointer-events:none}#bar>*{pointer-events:auto;background:var(--pan);border:1px solid var(--rand);border-radius:10px;padding:4px 14px;box-shadow:0 3px 10px rgba(20,6,2,.35)}#bar .go{background:var(--tq)}
+#goods{background:var(--pan);border:1px solid var(--rand);border-radius:10px;padding:1px 8px;max-width:calc(100vw - 20px);box-shadow:0 3px 10px rgba(20,6,2,.35)}
+#goal{position:static;background:var(--pan);border:1px solid var(--rand);max-width:320px;box-shadow:0 3px 10px rgba(20,6,2,.35)}
+#toasts{top:118px}
+#dock{left:10px;right:auto;bottom:10px;max-width:calc(100vw - 330px);background:var(--pan);border:1px solid var(--rand);border-radius:12px;box-shadow:0 4px 16px rgba(20,6,2,.4)}
+#tabs{padding:4px 6px 0}#tabs button{min-height:36px;padding:3px 13px}#tabs button.on{background:rgba(226,178,128,.18)}
+#cards{background:rgba(226,178,128,.10);border-radius:0 0 11px 11px;padding:7px}
+.card{width:104px;height:108px;background:linear-gradient(#b9c48c,#8fa066);border:2px solid rgba(30,12,6,.35);border-radius:9px;padding:2px 4px 5px}.card.on{background:linear-gradient(#e4e8bd,#bccb87)}.card canvas{width:92px;height:56px}.card b{font-size:13.5px}
+#mini{position:fixed;right:10px;bottom:10px;margin:0;width:300px;height:150px;border:1px solid var(--rand);border-radius:12px;box-shadow:0 4px 16px rgba(20,6,2,.4)}
+#tools,#tools.x{right:10px;bottom:170px;width:300px;grid-template-columns:repeat(5,1fr);gap:5px}#tools button{width:auto;height:42px;min-height:42px;background:var(--pan);border:1px solid var(--rand);border-radius:9px}#tools button.on{background:var(--tq)}
+#info{left:10px;bottom:190px;background:var(--pan);border:1px solid var(--rand);max-height:calc(100vh - 380px);box-shadow:0 4px 16px rgba(20,6,2,.4)}#hint{bottom:190px}
+#box{background:#4a1d13!important;border:1px solid var(--rand)!important}
+}
+/* Touch: größere Knöpfe */
+@media(min-width:760px) and (pointer:coarse){#tools button{height:48px!important;min-height:48px!important}#tabs button{min-height:44px!important}#goods button{min-height:40px}.x{min-width:48px;min-height:48px}}
+/* Rand für Statusleiste, Kamera und Home-Balken */
+#top{padding-top:calc(var(--rt,0px) + env(safe-area-inset-top));padding-left:calc(var(--rt,0px) + env(safe-area-inset-left));padding-right:calc(var(--rt,0px) + env(safe-area-inset-right))}
+@media(max-width:759px){#dock{padding-bottom:env(safe-area-inset-bottom)}#goal{margin-top:env(safe-area-inset-top)}}
+@media(min-width:760px){:root{--rt:10px;--ub:env(safe-area-inset-bottom);--ul:env(safe-area-inset-left);--ur:env(safe-area-inset-right)}#dock{bottom:calc(10px + var(--ub));left:calc(10px + var(--ul))}#mini{bottom:calc(10px + var(--ub));right:calc(10px + var(--ur))}#tools,#tools.x{bottom:calc(170px + var(--ub));right:calc(10px + var(--ur))}#info{bottom:calc(200px + var(--ub));left:calc(10px + var(--ul))}#hint{bottom:calc(200px + var(--ub))}#toasts{top:calc(118px + env(safe-area-inset-top))}}
+/* iPad hochkant: Karte und Werkzeuge über der Bauleiste */
+@media(min-width:760px) and (max-width:1000px){#mini{width:240px;height:120px;bottom:calc(196px + var(--ub))}#dock{max-width:calc(100vw - 20px);right:10px}#tools,#tools.x{width:240px;bottom:calc(326px + var(--ub));grid-template-columns:repeat(4,1fr)}}
+</style>
+<section id="info" class="hide"></section>
+<div id="hint" class="hide"><span id="hintT"></span><button id="ok" class="pri hide">Bauen</button><button id="stop" class="stop">Fertig</button></div>
+<nav id="dock"><div id="bau"><div id="tabs"></div><div id="cards"></div></div><canvas id="mini" aria-label="Übersichtskarte, klicken springt dorthin"></canvas></nav>
+<style>
+#modal{position:fixed;inset:0;z-index:8;background:rgba(40,12,6,.6);display:grid;place-items:center;padding:12px}
+#box{background:var(--clay);border:3px solid var(--deep);border-radius:16px;width:min(1000px,100%);max-height:100%;overflow:auto;padding:18px;position:relative}
+#box h2{font-size:32px;padding-right:50px}#box>.x{position:absolute;right:8px;top:8px;background:none;font-size:26px}#box p{max-width:62ch;margin:8px 0}
+.techs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:8px;margin:8px 0 18px}
+.techs button{text-align:left;background:var(--deep);padding:9px 12px;position:relative;overflow:hidden;line-height:1.2}.techs button b{display:block;font-size:17px}.techs small{font-size:14px;color:var(--dim)}.techs .done{background:var(--tq);color:#0d3a36;opacity:1}.techs .done small{color:#0d3a36}.techs .cur{outline:3px solid var(--tq)}.techs i{position:absolute;left:0;bottom:0;height:5px;background:var(--tq)}
+#karte{width:100%;aspect-ratio:2;display:block;border-radius:10px;margin-top:10px;cursor:pointer}.ins{background:var(--deep);border-radius:8px;padding:10px 12px;display:grid;gap:5px;align-content:start}.ins b{font-size:18px}.techs .ins button{background:var(--edge);text-align:center}.ins .cost,.btns .cost{color:var(--ink)}.ins .cost .no,.btns .cost .no{color:var(--bad)}.zwei{display:grid;grid-template-columns:46px 46px 1fr;gap:6px}.zwei button{padding:4px}
+.row{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--edge)}.row small{color:var(--dim);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}textarea{width:100%;height:80px;background:var(--deep);color:var(--ink);border:2px solid var(--edge);border-radius:8px;font:14px monospace;padding:8px;user-select:text;-webkit-user-select:text}
+#start{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:linear-gradient(#e9a878,#f3d2a4 44%,#2b7484 44.2%,#174c5a);color:#4a1b13;overflow:auto}
+#start .t{padding:clamp(22px,6vh,64px) 5vw 0;text-align:center}#start h1{font-size:clamp(44px,9vw,92px)}#start p{font-size:19px;margin:8px auto 0;max-width:36ch}
+#parade{flex:1 1 200px;width:100%;min-height:200px;height:0}
+#start .b{padding:0 5vw clamp(20px,5vh,48px);display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#start button{min-height:54px;padding:8px 28px;font-size:19px;font-weight:800;color:#fff1de;background:var(--clay)}#start .pri{background:#fff1de;color:#4a1b13}
+</style>
+<div id="modal" class="hide"><div id="box" role="dialog" aria-modal="true"></div></div>
+<div id="start"><div class="t"><h1>Lehm und Licht</h1><p>Bau deine Stadt von der ersten Hütte bis zum Fusionskraftwerk.</p></div><canvas id="parade"></canvas><p id="lad" role="status" style="min-height:26px;color:#fff1de"></p><div class="b"><button id="cont" class="pri hide">Weiterspielen</button><button id="new">Neue Insel</button></div></div>
+<script src="bilder.js"></script><script src="logik.js"></script><script src="spiel.js"></script><script src="app.js"></script>
+</body></html>
