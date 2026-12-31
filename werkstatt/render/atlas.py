@@ -23,7 +23,7 @@ NB=[Image.new('RGB',(B//2,B//2)) for _ in bg]
 for n in M:
     f=S+f'render/out/nacht/{n}.png'
     if not os.path.exists(f):continue
-    b,w,h=RECT[n];i=np.asarray(Image.open(f).convert('RGB')).astype(float);i=np.clip((i-5)*1.05,0,255)*np.array([1,.86,.62]) if not n.startswith(('h6','fusion','elektro','uni','z4','n4')) else np.clip((i-3)*1.05,0,255)
+    b,w,h=RECT[n];i=np.asarray(Image.open(f).convert('RGB')).astype(float);i=np.clip((i-5)*1.05,0,255)*np.array([1,.86,.62]) if not n.startswith(('h6','fusion','elektro','uni','z4','n4','wasser')) else np.clip((i-3)*1.05,0,255)
     i=i[b[1]//2:b[3]//2,b[0]//2:b[2]//2];H,W=i.shape[:2];e=np.minimum(np.minimum(np.arange(W),W-1-np.arange(W))[None],np.minimum(np.arange(H),H-1-np.arange(H))[:,None]);i=i*np.clip(e/14,0,1)[...,None] if W>60 else i
     k,x,y=M[n][5:8];NB[k].paste(Image.fromarray(i.astype('uint8')),(x//2,y//2))
 for k,i in enumerate(NB):i.crop((0,0,B//2,min(B//2,(sum(r[1] for r in bg[k][1])+3)//4*2))).save(S+f'bild/nacht{k}.webp',quality=82,method=6);print('nacht',k,os.path.getsize(S+f'bild/nacht{k}.webp')//1024,'KB')

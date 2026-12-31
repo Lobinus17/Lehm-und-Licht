@@ -1,6 +1,6 @@
 # Lehm und Licht
 
-Aufbauspiel im Browser: Du führst eine Inselstadt von der Steinzeit bis zur Moderne, mit Warenketten, Stadtteilen, Eisenbahn, Schiffen, Kolonien, Jahreszeiten und Wetter.
+Aufbauspiel im Browser: Du führst eine Inselstadt von der Steinzeit bis zur Moderne, mit Warenketten, Stadtteilen, Eisenbahn, Schiffen, Kolonien, Flüssen, Jahreszeiten, Wetter und Festen.
 
 **Spielen:** https://lobinus17.github.io/Lehm-und-Licht/
 
